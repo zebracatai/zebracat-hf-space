@@ -35,6 +35,10 @@ The key goes only into your own requests, in your browser session. The Space has
 - Agent tools: [LangChain](https://github.com/zebracatai/langchain-zebracat), [CrewAI](https://github.com/zebracatai/crewai-zebracat), [Vercel AI SDK](https://github.com/zebracatai/zebracat-ai-sdk)
 - MCP server for Claude, Cursor and other agents: `https://mcp.zebracat.ai/mcp`
 
+## What is on Hugging Face
+
+The hosted Space is the static page in [`static/`](static/). The Gradio app in this folder runs on your own machine.
+
 ## Run it locally
 
 ```bash

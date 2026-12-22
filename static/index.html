@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zebracat AI video generator: text to video with voiceover and captions</title>
+<meta name="description" content="Zebracat turns an idea, a script, a link or a recording into a short video with voiceover, captions and music. Watch three samples, then use it on the web, by API or from an AI agent.">
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light; --ink: #17141f; --soft: #57526a; --line: #e2dfea; --paper: #fff; --tint: #f6f5f9; --accent: #5d39bd; --gap: 80px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 20px; }
+header img { display: block; }
+nav { display: flex; gap: 24px; }
+nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+nav a:hover { text-decoration: underline; }
+h1, h2, p, figure, dl, dd, pre { margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(25px, 3vw, 32px); line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+section { margin-top: var(--gap); }
+.lead { max-width: 62ch; margin-top: 12px; color: var(--soft); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: center; margin-top: 32px; }
+.hero .lead { margin-top: 20px; font-size: 19px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
+.button { background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 10px; }
+.button:hover { background: #4b2c9e; }
+.small { margin-top: 16px; font-size: 15px; color: var(--soft); }
+video { display: block; width: 100%; height: auto; background: #000; border-radius: 12px; object-fit: cover; }
+.tall { aspect-ratio: 9 / 16; }
+.wide { aspect-ratio: 16 / 9; }
+figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--soft); }
+figcaption q { display: block; color: var(--ink); font-size: 17px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: start; }
+.pair .lead + figure { margin-top: 28px; }
+.inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin-top: 28px; }
+dt { font-weight: 600; }
+dd { color: var(--soft); font-size: 16px; }
+.dev { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 28px; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background: var(--tint); border-radius: 12px; padding: 20px; font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tools > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.tools > div:first-child { padding-top: 0; }
+.tools > div:last-child { border-bottom: 0; }
+.tools code { font-size: 14px; overflow-wrap: anywhere; }
+footer { margin-top: var(--gap); border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 24px; font-size: 15px; color: var(--soft); }
+@media (max-width: 860px) {
+  :root { --gap: 60px; }
+  .wrap { padding: 0 20px; }
+  .hero, .dev { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  pre { font-size: 13px; padding: 16px; }
+  .hero figure, .pair .narrow { width: 100%; max-width: 300px; }
+  .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="https://www.zebracat.ai/?utm_source=huggingface&amp;utm_medium=referral&amp;utm_campaign=dev-listings" target="_blank" rel="noopener"><img src="logo.webp" alt="Zebracat" width="124" height="32"></a>
+    <nav aria-label="Zebracat">
+      <a href="https://www.zebracat.ai/api?utm_source=huggingface&amp;utm_medium=referral&amp;utm_campaign=dev-listings" target="_blank" rel="noopener">API</a>
+      <a href="https://docs.zebracat.ai" target="_blank" rel="noopener">Docs</a>
+      <a href="https://github.com/zebracatai" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>AI video generator: text in, finished video out</h1>
+      <p class="lead">Zebracat turns an idea, a script, a link or a recording into a short video with voiceover, captions and music, ready for TikTok, Reels and YouTube.</p>
+      <div class="actions">
+        <a class="button" href="https://www.zebracat.ai/?utm_source=huggingface&amp;utm_medium=referral&amp;utm_campaign=dev-listings" target="_blank" rel="noopener">Make a video on zebracat.ai</a>
+        <a href="#code">Use it from code</a>
+      </div>
+      <p class="small">The videos on this page were made with Zebracat from Wikipedia articles. Press play to hear them.</p>
+    </div>
+    <figure>
+      <video class="tall" controls playsinline preload="none" width="540" height="960" poster="pizza.webp" src="https://cdata.zebracat.ai/video_assets/1134302/video.mp4" aria-label="Neapolitan pizza, a 50 second vertical video"></video>
+      <figcaption>50 seconds, from the article on <a href="https://en.wikipedia.org/wiki/Neapolitan_pizza" target="_blank" rel="noopener">Neapolitan pizza</a></figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <div class="pair">
+      <div>
+        <h2>Vertical for Shorts, horizontal for YouTube</h2>
+        <p class="lead">Zebracat wrote the narration for both from the article, then added the voice, the visuals and the captions.</p>
+        <figure>
+          <video class="wide" controls playsinline preload="none" width="960" height="540" poster="pyramid.webp" src="https://cdata.zebracat.ai/video_assets/1134299/video.mp4" aria-label="Great Pyramid of Giza, a 43 second horizontal video"></video>
+          <figcaption><q>This stone mountain was made by human hands, and it still keeps secrets.</q>43 seconds, from the article on the <a href="https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza" target="_blank" rel="noopener">Great Pyramid of Giza</a></figcaption>
+        </figure>
+      </div>
+      <figure class="narrow">
+        <video class="tall" controls playsinline preload="none" width="540" height="960" poster="mantis.webp" src="https://cdata.zebracat.ai/video_assets/1134298/video.mp4" aria-label="Mantis shrimp, a 27 second vertical video"></video>
+        <figcaption><q>This tiny reef animal can hit harder than you’d ever believe.</q>27 seconds, from the article on the <a href="https://en.wikipedia.org/wiki/Mantis_shrimp" target="_blank" rel="noopener">mantis shrimp</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you can start from</h2>
+    <dl class="inputs">
+      <div><dt>An idea</dt><dd>One line is enough. Zebracat writes the script.</dd></div>
+      <div><dt>Your script</dt><dd>Paste the text you want spoken.</dd></div>
+      <div><dt>A link</dt><dd>A blog post or an article becomes the video.</dd></div>
+      <div><dt>A recording</dt><dd>Your audio gets visuals and captions.</dd></div>
+    </dl>
+  </section>
+
+  <section id="code">
+    <h2>Text to video from your code or your agent</h2>
+    <p class="lead">The API plans the video first and tells you the exact price. Planning is free, and you pay when you generate.</p>
+    <div class="dev">
+      <pre tabindex="0" aria-label="Python example"><code># pip install zebracat
+from zebracat import Zebracat
+
+# reads ZEBRACAT_API_KEY
+client = Zebracat()
+
+task = client.create_video(
+    brief="How bees make honey",
+    auto_generate=False,
+    options={
+        "seconds": 30,
+        "aspect": "vertical",
+    },
+)["task_id"]
+client.wait_for_video(task)
+print(client.quote_video(task))
+
+# this spends the quoted price
+client.generate_video(task)
+video = client.wait_for_video(task)
+print(video["video_url"])</code></pre>
+      <dl class="tools">
+        <div><dt>API key</dt><dd>Create one at <a href="https://studio.zebracat.ai/developers" target="_blank" rel="noopener">studio.zebracat.ai/developers</a></dd></div>
+        <div><dt><a href="https://github.com/zebracatai/zebracat-node" target="_blank" rel="noopener">Node SDK</a></dt><dd><code>npm install @zebracat/sdk</code></dd></div>
+        <div><dt><a href="https://www.zebracat.ai/mcp?utm_source=huggingface&amp;utm_medium=referral&amp;utm_campaign=dev-listings" target="_blank" rel="noopener">MCP server</a> for Claude, Cursor and Codex</dt><dd><code>https://mcp.zebracat.ai/mcp</code></dd></div>
+        <div><dt><a href="https://github.com/zebracatai/langchain-zebracat" target="_blank" rel="noopener">LangChain tools</a></dt><dd><code>pip install langchain-zebracat</code></dd></div>
+        <div><dt>More agent tools</dt><dd><a href="https://github.com/zebracatai/crewai-zebracat" target="_blank" rel="noopener">CrewAI</a>, <a href="https://github.com/zebracatai/zebracat-ai-sdk" target="_blank" rel="noopener">Vercel AI SDK</a>, <a href="https://github.com/zebracatai/skills" target="_blank" rel="noopener">agent skills</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Zebracat AI, Berlin</span>
+    <a href="https://www.zebracat.ai/pricing?utm_source=huggingface&amp;utm_medium=referral&amp;utm_campaign=dev-listings" target="_blank" rel="noopener">Pricing</a>
+    <a href="https://github.com/zebracatai/zebracat-hf-space" target="_blank" rel="noopener">Source of this page</a>
+  </div>
+</footer>
+</body>
+</html>
