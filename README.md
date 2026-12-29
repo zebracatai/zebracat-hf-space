@@ -18,7 +18,14 @@ tags:
 
 # Zebracat AI video generator: text to video with your own API key
 
-This Space turns an idea, a script or an article link into a short video with voiceover, captions and music, using the [Zebracat](https://www.zebracat.ai/?utm_source=huggingface&utm_medium=referral&utm_campaign=dev-listings) AI video generator API. You bring your own API key: the Space plans the video, shows you the plan and its exact price, and makes it only when you press **Make the video**, on your own API balance.
+This app turns an idea, a script or an article link into a short video with voiceover, captions and music, using the [Zebracat](https://www.zebracat.ai/?utm_source=huggingface&utm_medium=referral&utm_campaign=dev-listings) AI video generator API. You bring your own API key: the app plans the video, shows you the plan and its exact price, and makes it only when you press **Make the video**, on your own API balance.
+
+Run it on your own machine:
+
+```sh
+pip install -r requirements.txt
+python app.py
+```
 
 1. Create an API key at [studio.zebracat.ai/developers](https://studio.zebracat.ai/developers).
 2. Paste it, write your idea, pick a length and a format (vertical for TikTok, Reels and Shorts; horizontal for YouTube) and press **Plan it**. Planning is free.
@@ -26,7 +33,7 @@ This Space turns an idea, a script or an article link into a short video with vo
 
 ## Your key
 
-The key goes only into your own requests, in your browser session. The Space has no key of its own and does not store or log yours. You can delete the key on the developers page at any time.
+The key goes only into your own requests, in your browser session. The app has no key of its own and does not store or log yours. You can delete the key on the developers page at any time.
 
 ## Build it into your own app
 
