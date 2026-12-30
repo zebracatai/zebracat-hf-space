@@ -31,7 +31,9 @@ python app.py
 2. Paste it, write your idea, pick a length and a format (vertical for TikTok, Reels and Shorts; horizontal for YouTube) and press **Plan it**. Planning is free.
 3. Check the plan and the price, then make the video. You get the MP4 and a link to edit it in Zebracat.
 
-## Your key
+## Sign in
+
+The app takes an API key only: a shared page has many visitors, and it must not hold anyone's account sign-in. The key spends your API dollar balance, not your plan's credits.
 
 The key goes only into your own requests, in your browser session. The app has no key of its own and does not store or log yours. You can delete the key on the developers page at any time.
 
